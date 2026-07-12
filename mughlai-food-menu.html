@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mughlai Food — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#101d33;
+    --navy-2:#0c1626;
+    --cream:#efe6d4;
+    --cream-2:#e6dac0;
+    --red:#b32832;
+    --red-2:#8f2029;
+    --gold:#c9a54a;
+    --ink:#1c1a16;
+    --off:#f8f3e8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif; margin:0;}
+
+  /* ---------- Sticky header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:var(--navy);
+    color:var(--off);
+    padding:14px 18px 0;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .top-row{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:900px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .fork{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--off); color:var(--navy);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+  }
+  .brand-text{line-height:1.05;}
+  .brand-text .small{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:600;}
+  .brand-text .big{font-size:20px; font-weight:800; letter-spacing:.5px;}
+  a.call-btn{
+    background:var(--red); color:var(--off); text-decoration:none;
+    font-size:13px; font-weight:600; padding:9px 14px; border-radius:999px;
+    display:flex; align-items:center; gap:6px;
+    box-shadow:0 4px 10px rgba(179,40,50,.4);
+  }
+  nav.pills{
+    max-width:900px; margin:12px auto 0;
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:12px;
+    scrollbar-width:none;
+  }
+  nav.pills::-webkit-scrollbar{display:none;}
+  nav.pills a{
+    flex:0 0 auto;
+    color:var(--off); text-decoration:none;
+    font-size:12.5px; font-weight:600; letter-spacing:.4px; text-transform:uppercase;
+    border:1px solid rgba(248,243,232,.25);
+    padding:8px 14px; border-radius:999px;
+    transition:.2s;
+    white-space:nowrap;
+  }
+  nav.pills a.active, nav.pills a:hover{
+    background:var(--gold); color:var(--navy-2); border-color:var(--gold);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:900px; margin:0 auto; padding:28px 20px 10px; text-align:center;
+  }
+  .hero .eyebrow{
+    color:var(--red-2); font-size:12px; letter-spacing:3px; text-transform:uppercase; font-weight:700;
+  }
+  .hero h1{
+    font-size:clamp(34px,7vw,54px); font-weight:900; margin-top:6px; color:var(--navy);
+  }
+  .hero p{
+    font-size:14px; color:#5c5748; margin-top:8px;
+  }
+  .thread{
+    width:120px; height:3px; margin:16px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ---------- Skewer divider (signature element) ---------- */
+  .skewer{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:26px 0; max-width:900px; margin:0 auto;
+  }
+  .skewer .stick{flex:1; max-width:260px; height:2px; background:var(--gold); opacity:.55;}
+  .skewer svg{width:46px; height:14px; display:block;}
+
+  /* ---------- Sections ---------- */
+  section.cat{
+    padding:10px 20px 46px;
+  }
+  section.cat.on-cream{background:var(--cream);}
+  section.cat.on-navy{background:var(--navy); color:var(--off);}
+  .cat-inner{max-width:900px; margin:0 auto;}
+  .cat-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:6px;
+  }
+  .cat-head h2{
+    font-size:clamp(22px,4.5vw,30px); font-weight:800; letter-spacing:.3px;
+  }
+  .on-cream .cat-head h2{color:var(--navy);}
+  .on-navy .cat-head h2{color:var(--off);}
+  .cat-rule{height:6px; border-bottom:2px solid currentColor; opacity:.35; margin:2px 0 22px;}
+
+  .items{display:grid; grid-template-columns:1fr; gap:16px;}
+  @media(min-width:700px){ .items{grid-template-columns:1fr 1fr;} }
+
+  .item{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+    padding-bottom:14px; border-bottom:1px dashed rgba(0,0,0,.15);
+  }
+  .on-navy .item{border-bottom:1px dashed rgba(255,255,255,.18);}
+  .item .name{font-size:16.5px; font-weight:700;}
+  .item .desc{font-size:13px; font-style:italic; opacity:.75; margin-top:3px;}
+  .price{
+    flex:0 0 auto; background:var(--red); color:var(--off);
+    font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:8px;
+    white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.15);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy-2); color:var(--off);
+    text-align:center; padding:40px 20px 50px;
+  }
+  footer .fork{
+    width:44px; height:44px; border-radius:50%; background:var(--off); color:var(--navy);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:20px;
+  }
+  footer h3{font-size:20px; font-weight:800;}
+  footer .res{margin-top:6px; font-size:13px; letter-spacing:1px; text-transform:uppercase; opacity:.8;}
+  footer .num{
+    margin-top:8px; font-size:26px; font-weight:800; color:var(--gold);
+    letter-spacing:.5px;
+  }
+  footer .rule{width:80px; height:1px; background:rgba(255,255,255,.3); margin:22px auto;}
+  footer .tag{font-size:11px; opacity:.55; letter-spacing:.5px;}
+
+  /* ---------- Back to top ---------- */
+  .totop{
+    position:fixed; right:16px; bottom:18px; z-index:50;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--red); color:var(--off);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; box-shadow:0 6px 16px rgba(0,0,0,.3);
+    font-size:18px; opacity:0; pointer-events:none; transition:.25s;
+  }
+  .totop.show{opacity:1; pointer-events:auto;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <div class="fork">🍴</div>
+      <div class="brand-text">
+        <div class="small">Mughlai Food</div>
+        <div class="big">MENU</div>
+      </div>
+    </div>
+    <a class="call-btn" href="tel:+919826353210">📞 Reserve</a>
+  </div>
+  <nav class="pills" id="pills">
+    <a href="#mutton" data-target="mutton">Mutton Grill</a>
+    <a href="#chicken" data-target="chicken">Chicken Grill</a>
+    <a href="#nonveg" data-target="nonveg">Non-Veg Curries</a>
+    <a href="#veg" data-target="veg">Veg Curries</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">Scan · Scroll · Order</div>
+  <h1>Mughlai Food</h1>
+  <p>Slow-grilled kebabs, rich handi curries, and classic Mughlai flavour — browse the full menu below.</p>
+  <div class="thread"></div>
+</div>
+
+<div class="skewer">
+  <div class="stick"></div>
+  <svg viewBox="0 0 46 14"><circle cx="7" cy="7" r="5" fill="#b32832"/><line x1="14" y1="7" x2="46" y2="7" stroke="#c9a54a" stroke-width="2"/><circle cx="22" cy="7" r="3" fill="#c9a54a"/><circle cx="32" cy="7" r="3" fill="#101d33"/></svg>
+  <div class="stick"></div>
+</div>
+
+<section class="cat on-cream" id="mutton">
+  <div class="cat-inner">
+    <div class="cat-head"><h2>Mutton From The Grill</h2></div>
+    <div class="cat-rule"></div>
+    <div class="items">
+      <div class="item"><div><div class="name">Mutton Seekh Kebab</div><div class="desc">Minced mutton with spices on skewer</div></div><div class="price">₹320 | ₹580</div></div>
+      <div class="item"><div><div class="name">Mutton Boti Kebab</div><div class="desc">Tender mutton chunks marinated & grilled</div></div><div class="price">₹350 | ₹620</div></div>
+      <div class="item"><div><div class="name">Mutton Galouti Kebab</div><div class="desc">Soft melt-in-mouth mutton patty</div></div><div class="price">₹380 | ₹680</div></div>
+      <div class="item"><div><div class="name">Mutton Shami Kebab</div><div class="desc">Spiced mutton & chana dal patty</div></div><div class="price">₹360 | ₹650</div></div>
+      <div class="item"><div><div class="name">Mutton Chop Masala</div><div class="desc">Grilled mutton chops with masala rub</div></div><div class="price">₹400 | ₹720</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cat on-cream" id="chicken">
+  <div class="cat-inner">
+    <div class="cat-head"><h2>Chicken From The Grill</h2></div>
+    <div class="cat-rule"></div>
+    <div class="items">
+      <div class="item"><div><div class="name">Chicken Tikka</div><div class="desc">Classic marinated chicken tikka</div></div><div class="price">₹220 | ₹400</div></div>
+      <div class="item"><div><div class="name">Tandoori Chicken</div><div class="desc">Full tandoor-roasted spiced chicken</div></div><div class="price">₹280 | ₹500</div></div>
+      <div class="item"><div><div class="name">Chicken Seekh Kebab</div><div class="desc">Minced chicken on skewer, grilled</div></div><div class="price">₹240 | ₹440</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="skewer">
+  <div class="stick" style="background:rgba(255,255,255,.2)"></div>
+  <svg viewBox="0 0 46 14"><circle cx="7" cy="7" r="5" fill="#b32832"/><line x1="14" y1="7" x2="46" y2="7" stroke="#c9a54a" stroke-width="2"/><circle cx="22" cy="7" r="3" fill="#c9a54a"/><circle cx="32" cy="7" r="3" fill="#efe6d4"/></svg>
+  <div class="stick" style="background:rgba(255,255,255,.2)"></div>
+</div>
+
+<section class="cat on-navy" id="nonveg">
+  <div class="cat-inner">
+    <div class="cat-head"><h2>Non Veg Curries · Handi</h2></div>
+    <div class="cat-rule"></div>
+    <div class="items">
+      <div class="item"><div><div class="name">Mutton Rogan Josh</div><div class="desc">Slow-cooked mutton in aromatic gravy</div></div><div class="price">₹380 | ₹680</div></div>
+      <div class="item"><div><div class="name">Chicken Handi Masala</div><div class="desc">Creamy chicken in spiced handi gravy</div></div><div class="price">₹280 | ₹520</div></div>
+      <div class="item"><div><div class="name">Fish Curry Handi</div><div class="desc">Tangy fish in coastal spice gravy</div></div><div class="price">₹300 | ₹560</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cat on-navy" id="veg">
+  <div class="cat-inner">
+    <div class="cat-head"><h2>Veg Curries · Handi</h2></div>
+    <div class="cat-rule"></div>
+    <div class="items">
+      <div class="item"><div><div class="name">Paneer Butter Masala</div><div class="desc">Soft paneer in rich tomato gravy</div></div><div class="price">₹220 | ₹400</div></div>
+      <div class="item"><div><div class="name">Dal Makhani</div><div class="desc">Slow-cooked black lentils with cream</div></div><div class="price">₹180 | ₹340</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fork">🍴</div>
+  <h3>Mughlai Food</h3>
+  <div class="res">Reservation</div>
+  <div class="num">+91-9826353210</div>
+  <div class="rule"></div>
+  <div class="tag">Half plate | Full plate prices shown above</div>
+</footer>
+
+<a href="#" class="totop" id="totop">↑</a>
+
+<script>
+  const links = document.querySelectorAll('nav.pills a');
+  const sections = document.querySelectorAll('section.cat');
+  const totop = document.getElementById('totop');
+
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(s=>{
+      const rect = s.getBoundingClientRect();
+      if(rect.top <= 120 && rect.bottom >= 120) current = s.id;
+    });
+    links.forEach(l=>{
+      l.classList.toggle('active', l.dataset.target === current);
+    });
+    totop.classList.toggle('show', window.scrollY > 400);
+  });
+</script>
+
+</body>
+</html>
